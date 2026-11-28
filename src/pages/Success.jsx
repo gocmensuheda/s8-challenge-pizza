@@ -1,5 +1,5 @@
 import logo from '../../images/iteration-1-images/logo.svg'
-export default function Success() {
+export default function Success({ order }) {
     return (
         <main className="success-hero">
             <div className="success-hero-icerik">
@@ -14,15 +14,15 @@ export default function Success() {
             </div>
             <section>
                 <h2>Position Absolute Acı Pizza</h2>
-                <p>Boyut: <strong>{size}</strong></p>
-                <p>Hamur: <strong>{dough}</strong></p>
-                <p>Ek Malzemeler: <strong>{ingredients.join(", ")}</strong></p>
+                <p>Boyut: <strong>{order.size}</strong></p>
+                <p>Hamur: <strong>{order.dough}</strong></p>
+                <p>Ek Malzemeler: <strong>{order.ingredients.join(", ")}</strong></p>
 
             </section>
             <section>
                 <h2>Sipariş Toplamı</h2>
-                <p>Seçimler: <strong>{ingredientPrice}</strong></p>
-                <p>Toplam: <strong>{totalPrice}</strong></p>
+                <p>Seçimler: <strong>{order.ingredientPrice}₺</strong></p>
+                <p>Toplam: <strong>{order.totalPrice}₺</strong></p>
             </section>
 
         </main>

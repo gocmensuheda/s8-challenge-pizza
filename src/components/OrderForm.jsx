@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useState } from "react";
+import { useHistory } from "react-router-dom";
 
 const INGREDIENTS = [
   'Pepperoni',
@@ -17,7 +18,7 @@ const INGREDIENTS = [
   'Kabak',
 ]
 
-function OrderForm() {
+function OrderForm({ onOrderSuccess }) {
 
   const [name, setName] = useState("");
   const [error, setError] = useState("");
@@ -26,6 +27,8 @@ function OrderForm() {
   const [size, setSize] = useState("");
   const [dough, setDough] = useState("");
   const [quantity, setQuantity] = useState(1);
+
+  const history = useHistory();
 
 
   const isFormValid =
@@ -61,6 +64,9 @@ function OrderForm() {
       size,
       dough,
       ingredients: selectedIngredients,
+      quantity,
+      ingredientPrice,
+      totalPrice,
     };
 
 
@@ -75,6 +81,8 @@ function OrderForm() {
         headers: { "x-api-key": "reqres-free-v1" },
       })
       console.log("API yanıtı:", response.data)
+      onOrderSuccess(response.data)
+      history.push("/Success");
     } catch (err) {
       setError("Sipariş gönderilirken bir hata oluştu. Lütfen tekrar deneyin.");
     } finally {
