@@ -77,9 +77,7 @@ function OrderForm({ onOrderSuccess }) {
 
 
     try {
-      const response = await axios.post("https://reqres.in/api/pizza", orderData, {
-        headers: { "x-api-key": "reqres-free-v1" },
-      })
+      const response = await axios.post("https://reqres.in/api/users", orderData)
       console.log("API yanıtı:", response.data)
       onOrderSuccess(response.data)
       history.push("/Success");

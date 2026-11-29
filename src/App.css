@@ -435,13 +435,14 @@ nav a {
 
 .success-hero {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
   background-color: var(--color-red);
   max-width: none;
   min-height: 100vh;
   margin: 0;
-  padding: 0;
+  padding: 0 0 10rem;
   box-sizing: border-box;
 }
 
@@ -450,10 +451,11 @@ nav a {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  min-height: 100vh;
+  max-width: 36.25rem;
   box-sizing: border-box;
-  padding: 12vh 1rem 0;
-  gap: 17.5rem;
+  padding: 6vh 1rem 4rem;
+  gap: 4rem;
+  border-bottom: 1px solid #ffffff;
 }
 
 .success-hero-logo {
@@ -465,18 +467,93 @@ nav a {
 
 .success-slogan {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ffffff;
+  text-align: center;
+}
+
+.basari-slogan-vurgu {
+  color: var(--color-yellow);
+  font-family: "Satisfy", cursive;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.basari-slogan-baslik {
   color: #ffffff;
   font-family: "Roboto Condensed", "Arial Narrow", sans-serif;
   font-size: 5rem;
   font-weight: 300;
   line-height: 1.15;
+}
+
+.basari-siparis-detaylari {
+  width: 100%;
+  max-width: 32rem;
   text-align: center;
+  padding-top: 2rem;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 1rem;
+}
+
+.basari-pizza-adi {
+  margin: 0 0 3rem;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.basari-detay-satiri {
+  width: 12rem;
+  max-width: 100%;
+  margin: 0.5rem auto;
+  text-align: left;
+}
+
+.basari-detay-degeri {
+  font-weight: 700;
+}
+
+.basari-siparis-ozeti {
+  width: 18rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 4rem;
+  padding: 2rem 3rem;
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+}
+
+.basari-bolum-basligi {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.basari-ozet-satiri,
+.basari-ozet-toplam-satiri {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 @media (max-width: 480px) {
+  .success-hero {
+    padding-bottom: 5rem;
+  }
+
   .success-hero-icerik {
-    padding-top: 10vh;
-    gap: 8rem;
+    padding: 10vh 1rem 3rem;
+    gap: 3rem;
   }
 
   .success-hero-logo {
@@ -484,12 +561,29 @@ nav a {
   }
 
   .success-slogan {
+    width: 100%;
+  }
+
+  .basari-slogan-vurgu {
+    font-size: 1.5rem;
+  }
+
+  .basari-slogan-baslik {
     font-size: 2.5rem;
+  }
+
+  .basari-pizza-adi {
+    margin-bottom: 2rem;
+  }
+
+  .basari-siparis-ozeti {
+    margin-top: 3rem;
+    padding: 1.5rem 2rem;
   }
 }
 
 @media (max-height: 600px) {
   .success-hero-icerik {
-    gap: 8rem;
+    gap: 3rem;
   }
 }
