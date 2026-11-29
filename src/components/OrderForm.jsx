@@ -77,6 +77,7 @@ function OrderForm({ onOrderSuccess }) {
 
 
     try {
+      // README'deki /api/pizza ve reqres-free-v1 isteği 401 döndüğü için demo endpoint kullanılıyor; teslim öncesi bu farkı kontrol et.
       const response = await axios.post("https://reqres.in/api/users", orderData)
       console.log("API yanıtı:", response.data)
       onOrderSuccess(response.data)
