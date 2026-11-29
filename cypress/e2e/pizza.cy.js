@@ -83,6 +83,25 @@ describe("Pizza Sipariş Formu", () => {
         cy.get(".siparis-ver-btn").should("be.disabled")
     });
 
+    it("adet sayısı artırılıp azaltılır ve 1'in altına düşmez", () => {
+        cy.get(".sayac span").should("have.text", "1")
+
+        cy.get('[aria-label="Adedi artır"]').click()
+        cy.get(".sayac span").should("have.text", "2")
+
+        cy.get('[aria-label="Adedi artır"]').click()
+        cy.get(".sayac span").should("have.text", "3")
+
+        cy.get('[aria-label="Adedi azalt"]').click()
+        cy.get(".sayac span").should("have.text", "2")
+
+        cy.get('[aria-label="Adedi azalt"]').click()
+        cy.get(".sayac span").should("have.text", "1")
+
+        cy.get('[aria-label="Adedi azalt"]').click()
+        cy.get(".sayac span").should("have.text", "1")
+    });
+
     it("formu gönderince sipariş verisini POST eder", () => {
         cy.intercept("POST", "https://reqres.in/api/users", (req) => {
             req.reply({
@@ -115,5 +134,30 @@ describe("Pizza Sipariş Formu", () => {
             });
             expect(response.statusCode).to.eq(201);
         });
+        cy.location("pathname").should("eq", "/Success");
+    });
+
+    it("API isteği başarısız olunca hata gösterir ve sipariş sayfasında kalır", () => {
+        cy.intercept("POST", "https://reqres.in/api/users", {
+            statusCode: 500,
+            body: { message: "Sunucu hatası" },
+        }).as("failedOrder");
+
+        cy.get('[name="isim"]').type("Ada");
+        cy.get('[name="boyut"][value="Orta"]').check();
+        cy.get('[name="hamurKalinligi"]').select("İnce");
+
+        const ingredients = ["Pepperoni", "Domates", "Mısır", "Biber"];
+        ingredients.forEach((item) => {
+            cy.get(`input[type="checkbox"][value="${item}"]`).check();
+        });
+
+        cy.get(".siparis-ver-btn").click();
+
+        cy.wait("@failedOrder").its("response.statusCode").should("eq", 500);
+        cy.get('[role="alert"]')
+            .should("be.visible")
+            .and("have.text", "Sipariş gönderilirken bir hata oluştu. Lütfen tekrar deneyin.");
+        cy.location("pathname").should("eq", "/OrderPage");
     });
 });

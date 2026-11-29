@@ -1,4 +1,5 @@
 import logo from '../../images/iteration-1-images/logo.svg'
+import { Link } from 'react-router-dom'
 
 function SiteHeader() {
   return (
@@ -7,7 +8,7 @@ function SiteHeader() {
       <nav aria-label="Ana menü">
         <ul>
           <li>
-            <a href="#anasayfa">Anasayfa</a>
+            <Link to="/">Anasayfa</Link>
           </li>
           <li>
             <a href="#secenekler">Seçenekler</a>
