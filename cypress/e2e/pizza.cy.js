@@ -84,7 +84,7 @@ describe("Pizza Sipariş Formu", () => {
     });
 
     it("formu gönderince sipariş verisini POST eder", () => {
-        cy.intercept("POST", "https://reqres.in/api/pizza", (req) => {
+        cy.intercept("POST", "https://reqres.in/api/users", (req) => {
             req.reply({
                 statusCode: 201,
                 body: {
