@@ -132,7 +132,7 @@ IT1 aşamasına getirdiğiniz (minimum viable product), aşağıdaki gereksiniml
 - [ ] Pizza boyutunun seçilebileceği bir radio
 - [ ] Notlar için ek bir text area
 - [ ] "Sipariş Ver" butonuna tıklandığında, sanki bir sunucuya veri gönderip, yanıt almış gibi davranmalı. Formda eksik bilgi veya hata varsa form disabled olmalı. (hem html hem submit fonksiyonundan gönderim engellenmeli)
-- [ ] Submit edince, Axios ile `https://reqres.in/api/pizza` adresine POST isteği gönderilir. İlk kurulumda `.env.example` dosyasını `.env.local` adıyla kopyalayıp ReqRes hesabından aldığın public API key'i `VITE_REQRES_API_KEY` değişkenine ekle. `x-api-key` header'ı gönderilir. Frontend değişkenleri tarayıcıya aktarılır, bu nedenle manage/private key kullanma. Cevapta sipariş verisi, id ve tarih döner; sonrasında GET isteği gönderilmez.
+- [ ] Submit edince, Axios ile `https://reqres.in/api/pizza` adresine POST isteği gönderilir. Uygulamada ReqRes'in browser-safe public API key'i varsayılan olarak tanımlıdır; istenirse `.env.local` içindeki `VITE_REQRES_API_KEY` ile değiştirilebilir. `x-api-key` header'ı gönderilir. Frontend değişkenleri tarayıcıya aktarılır, bu nedenle manage/private key kullanma. Cevapta sipariş verisi, id ve tarih döner; sonrasında GET isteği gönderilmez.
 - [ ] Bu yanıtı gelen response'u, sipariş özeti console'a yazmalı.
 
 Not - Form'un payloadu, veri **örnek olarak** şu şekilde olabilir. **Kendiniz de bu yapıyı değiştirebilirsiniz.**

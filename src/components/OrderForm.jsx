@@ -4,7 +4,9 @@ import { useHistory } from "react-router-dom";
 
 const PIZZA_API_URL =
   import.meta.env.VITE_PIZZA_API_URL || "https://reqres.in/api/pizza";
-const REQRES_API_KEY = import.meta.env.VITE_REQRES_API_KEY;
+const REQRES_API_KEY =
+  import.meta.env.VITE_REQRES_API_KEY ||
+  "pub_9da9bea8493d44bff509b3ce0ff4f557";
 
 const INGREDIENTS = [
   'Pepperoni',
