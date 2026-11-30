@@ -32,7 +32,7 @@ function SiteFooter() {
         </section>
 
         <section className="site-footer-menu" aria-labelledby="site-footer-menu-title">
-          <h2 id="site-footer-menu-title">Hot Menu</h2>
+          <h2 id="site-footer-menu-title">Sıcacık Menüler</h2>
           <ul>
             <li>Terminal Pizza</li>
             <li>5 Kişilik Hackathlon Pizza</li>

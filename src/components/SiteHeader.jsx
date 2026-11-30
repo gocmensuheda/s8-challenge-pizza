@@ -11,7 +11,7 @@ function SiteHeader() {
             <Link to="/">Anasayfa</Link>
           </li>
           <li>
-            <a href="#secenekler">Seçenekler</a>
+            <Link to="/#secenekler">Seçenekler</Link>
           </li>
           <li>
             <a href="#siparis-olustur" className="active">Sipariş Oluştur</a>

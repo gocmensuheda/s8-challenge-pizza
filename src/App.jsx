@@ -1,6 +1,6 @@
 import './App.css'
 import HomePage from './pages/HomePage.jsx'
-import { BrowserRouter, Switch, Route } from "react-router-dom";
+import { BrowserRouter, Switch, Route, Redirect } from "react-router-dom";
 import OrderPage from './pages/OrderPage.jsx'
 import { useState } from 'react'
 import Success from './pages/Success.jsx'
@@ -18,15 +18,18 @@ function App() {
       <Switch>
         <Route exact path="/" component={HomePage} />
         <Route
+          exact
           path="/OrderPage"
           render={() => (
             <OrderPage onOrderSuccess={handleOrderSuccess} />
           )}
         />
         <Route
+          exact
           path="/Success"
-          render={() => <Success order={order} />}
+          render={() => order ? <Success order={order} /> : <Redirect to="/OrderPage" />}
         />
+        <Route render={() => <Redirect to="/" />} />
       </Switch>
     </BrowserRouter>
   )

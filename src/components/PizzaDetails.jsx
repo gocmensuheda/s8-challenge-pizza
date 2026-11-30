@@ -1,7 +1,7 @@
 function PizzaDetails() {
   return (
     <article className="pizza-detay">
-      <h1>Position Absolute Acılı Pizza</h1>
+      <h1>Position Absolute Acı Pizza</h1>
 
       <div className="pizza-ust-satir">
         <strong className="pizza-fiyat">85.50₺</strong>

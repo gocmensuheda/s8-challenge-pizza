@@ -23,6 +23,12 @@ const menuCategories = [
   { iconNumber: 6, label: "Soft drinks" },
 ];
 
+const menuProducts = [
+  { id: "terminal-pizza", name: "Terminal Pizza", image: food1, rating: "4.9", reviews: 200, price: 60 },
+  { id: "position-absolute-pizza", name: "Position Absolute Acı Pizza", image: food2, rating: "4.9", reviews: 928, price: 85 },
+  { id: "use-effect-burger", name: "useEffect Tavuklu Burger", image: food3, rating: "4.9", reviews: 462, price: 75 },
+];
+
 function HomePage() {
   return (
     <div className="home-page">
@@ -47,7 +53,11 @@ function HomePage() {
       </header>
 
       <main className="home-main-content">
-        <nav className="home-categories" aria-label="Yemek kategorileri">
+        <section
+          className="home-categories"
+          id="secenekler"
+          aria-label="Yemek kategorileri"
+        >
           <ul className="home-categories-list">
             {categories.map((category) => (
               <li className="home-category-item" key={category.iconNumber}>
@@ -64,7 +74,7 @@ function HomePage() {
               </li>
             ))}
           </ul>
-        </nav>
+        </section>
 
         <section className="home-campaigns" aria-label="Kampanyalar">
           <article className="home-campaign-card home-campaign-card--featured">
@@ -112,7 +122,7 @@ function HomePage() {
             <h2 id="home-menu-title">Acıktıran Kodlara Doyuran Lezzetler</h2>
           </div>
 
-          <nav className="home-foods" aria-label="Menü kategorileri">
+          <section className="home-foods" aria-label="Menü kategorileri">
             <ul className="home-foods-list">
               {menuCategories.map((category) => (
                 <li
@@ -136,39 +146,21 @@ function HomePage() {
                 </li>
               ))}
             </ul>
-          </nav>
+          </section>
         </section>
 
         <section className="home-menu-cards" aria-label="Popüler ürünler">
-          <article className="home-menu-card">
-            <img src={food1} alt="Terminal Pizza" />
-            <h3>Terminal Pizza</h3>
-            <div className="home-card-information">
-              <p>4.9</p>
-              <p>(200)</p>
-              <p>60₺</p>
-            </div>
-          </article>
-
-          <article className="home-menu-card">
-            <img src={food2} alt="Position Absolute Acı Pizza" />
-            <h3>Position Absolute Acı Pizza</h3>
-            <div className="home-card-information">
-              <p>4.9</p>
-              <p>(200)</p>
-              <p>60₺</p>
-            </div>
-          </article>
-
-          <article className="home-menu-card">
-            <img src={food3} alt="useEffect Tavuklu Burger" />
-            <h3>useEffect Tavuklu Burger</h3>
-            <div className="home-card-information">
-              <p>4.9</p>
-              <p>(200)</p>
-              <p>60₺</p>
-            </div>
-          </article>
+          {menuProducts.map((product) => (
+            <article className="home-menu-card" key={product.id}>
+              <img src={product.image} alt={product.name} />
+              <h3>{product.name}</h3>
+              <div className="home-card-information">
+                <p>{product.rating}</p>
+                <p>({product.reviews})</p>
+                <p>{product.price}₺</p>
+              </div>
+            </article>
+          ))}
         </section>
       </main>
 

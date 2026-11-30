@@ -2,6 +2,10 @@ import axios from "axios";
 import { useState } from "react";
 import { useHistory } from "react-router-dom";
 
+const PIZZA_API_URL =
+  import.meta.env.VITE_PIZZA_API_URL || "https://reqres.in/api/pizza";
+const REQRES_API_KEY = import.meta.env.VITE_REQRES_API_KEY;
+
 const INGREDIENTS = [
   'Pepperoni',
   'Sosis',
@@ -21,6 +25,7 @@ const INGREDIENTS = [
 function OrderForm({ onOrderSuccess }) {
 
   const [name, setName] = useState("");
+  const [orderNote, setOrderNote] = useState("");
   const [error, setError] = useState("");
   const [selectedIngredients, setSelectedIngredients] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -56,11 +61,19 @@ function OrderForm({ onOrderSuccess }) {
       setError("Lütfen hamur kalınlığı seçin.");
       return;
     }
+    if (!REQRES_API_KEY) {
+      const message = "ReqRes API anahtarı ayarlanmamış. .env.local dosyasını kontrol edin.";
+      console.error(message);
+      setError(message);
+      return;
+    }
+
     setError("");
     setIsSubmitting(true);
 
     const orderData = {
       name: name.trim(),
+      orderNote,
       size,
       dough,
       ingredients: selectedIngredients,
@@ -70,19 +83,20 @@ function OrderForm({ onOrderSuccess }) {
     };
 
 
-    console.log("Sipariş gönderildi:", {
-      name: name.trim(), size,
-      dough, ingredients: selectedIngredients
-    });
-
-
     try {
-      // README'deki /api/pizza ve reqres-free-v1 isteği 401 döndüğü için demo endpoint kullanılıyor; teslim öncesi bu farkı kontrol et.
-      const response = await axios.post("https://reqres.in/api/users", orderData)
+    const response = await axios.post(
+      PIZZA_API_URL,
+      orderData,
+      { headers: { "x-api-key": REQRES_API_KEY } },
+    )
       console.log("API yanıtı:", response.data)
       onOrderSuccess(response.data)
       history.push("/Success");
-    } catch (err) {
+    } catch (error) {
+      console.error(
+        "Sipariş gönderilemedi:",
+        error instanceof Error ? error.message : "Bilinmeyen hata",
+      );
       setError("Sipariş gönderilirken bir hata oluştu. Lütfen tekrar deneyin.");
     } finally {
       setIsSubmitting(false);//istek başladığında butonu kilitleriz kullanıcı tekrar göndermeye çalışmasın diye.
@@ -92,8 +106,12 @@ function OrderForm({ onOrderSuccess }) {
 
   const handleChange = (event) => {
     setName(event.target.value);
-
   }
+
+  const handleOrderNoteChange = (event) => {
+    setOrderNote(event.target.value);
+  }
+
   const handleSizeChange = (event) => {
     setSize(event.target.value)
   }
@@ -110,8 +128,8 @@ function OrderForm({ onOrderSuccess }) {
     })
 
   }
-  const ingredientPrice = selectedIngredients.length * 5;
-  const totalPrice = (85.5 + ingredientPrice) * quantity;
+  const ingredientPrice = selectedIngredients.length * 5 * quantity;
+  const totalPrice = 85.5 * quantity + ingredientPrice;
 
 
 
@@ -186,7 +204,9 @@ function OrderForm({ onOrderSuccess }) {
 
       <fieldset className="ek-malzemeler">
         <legend className="ek-malzemeler-baslik">Ek Malzemeler</legend>
-        <p className="ek-malzemeler-aciklama">En Fazla 10 malzeme seçebilirsiniz. 5₺</p>
+        <p className="ek-malzemeler-aciklama">
+          En az 4, en fazla 10 malzeme seçebilirsiniz. Her biri 5₺.
+        </p>
         <div className="malzeme-listesi">
           {INGREDIENTS.map((ingredient) => {
             const slug = ingredient.toLocaleLowerCase('tr-TR').replaceAll(' ', '-')
@@ -223,11 +243,6 @@ function OrderForm({ onOrderSuccess }) {
           required
           minLength={3}
         />
-        {error && (
-          <p id="isim-hata" className="form-error" role="alert">
-            {error}
-          </p>
-        )}
       </div>
 
       <div className="not-alani">
@@ -236,6 +251,8 @@ function OrderForm({ onOrderSuccess }) {
           id="siparis-notu"
           name="siparisNotu"
           placeholder="Siparişine eklemek istediğin bir not var mı?"
+          value={orderNote}
+          onChange={handleOrderNoteChange}
         />
       </div>
 
@@ -266,10 +283,15 @@ function OrderForm({ onOrderSuccess }) {
           </section>
 
           <button type="submit" className="siparis-ver-btn" disabled={isSubmitting || !isFormValid}>
-            {isSubmitting ? "Gönderildi" : "Sipariş Ver"}
+            {isSubmitting ? "Gönderiliyor..." : "Sipariş Ver"}
           </button>
         </div>
       </div>
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
     </form>
   )
 }
